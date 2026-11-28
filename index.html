@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>شورت وفانلة وكورة</title>
+<meta name="description" content="شورت وفانلة وكورة: أخبار الكورة المصرية والعالمية، المباريات، الترتيب والانتقالات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home" aria-label="home">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="var(--grass)"/>
+        <path d="M14 12l7-3q3 3 6 0l7 3 7 7-5 5-3-2v17H15V22l-3 2-5-5z" fill="#fff"/>
+        <path d="M21 9q3 3 6 0" stroke="var(--card)" stroke-width="2" fill="none"/>
+        <circle cx="35" cy="35" r="8" fill="var(--card)" stroke="var(--night)" stroke-width="2"/>
+        <path d="M35 31l3 2-1 3.5h-4L32 33z" fill="var(--night)"/>
+      </svg>
+      <span class="brand-name" data-i18n="brand"></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#home" data-i18n="nav_home"></a>
+      <a href="#matches" data-i18n="nav_matches"></a>
+      <a href="#news" data-i18n="nav_news"></a>
+      <a href="#tables" data-i18n="nav_tables"></a>
+      <a href="#transfers" data-i18n="nav_transfers"></a>
+      <a href="#videos" data-i18n="nav_videos"></a>
+    </nav>
+    <button class="lang" id="langBtn" type="button"></button>
+    <button class="burger" id="burger" type="button" aria-label="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="ticker" aria-live="off">
+    <b class="ticker-tag" data-i18n="breaking"></b>
+    <div class="ticker-track"><div class="ticker-move" id="ticker"></div></div>
+  </div>
+</header>
+
+<main id="home-view">
+  <section class="band matches-band" id="matches">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="matches_title"></h2>
+        <div class="tabs" id="dayTabs" role="tablist"></div>
+      </div>
+      <div class="scroll"><div class="match-row" id="matchRow"></div></div>
+    </div>
+  </section>
+
+  <section class="band hero-band">
+    <div class="wrap hero" id="hero"></div>
+  </section>
+
+  <section class="band" id="news">
+    <div class="wrap layout">
+      <div class="main-col">
+        <div class="sec-head">
+          <h2 data-i18n="latest"></h2>
+          <div class="tabs" id="catTabs"></div>
+        </div>
+        <div class="grid" id="newsGrid"></div>
+      </div>
+      <aside class="side-col" id="tables">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 data-i18n="table_title"></h3>
+            <div class="tabs small" id="leagueTabs"></div>
+          </div>
+          <div class="scroll"><table class="tbl" id="leagueTable"></table></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 data-i18n="scorers"></h3></div>
+          <ol class="scorers" id="scorers"></ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band transfers-band" id="transfers">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="transfers_title"></h2></div>
+      <div class="transfers" id="transferList"></div>
+    </div>
+  </section>
+
+  <section class="band videos-band" id="videos">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="videos_title"></h2></div>
+      <div class="videos" id="videoList"></div>
+    </div>
+  </section>
+</main>
+
+<main id="article-view" hidden></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="brand foot-brand"><span class="brand-name" data-i18n="brand"></span></div>
+      <p data-i18n="about"></p>
+    </div>
+    <div>
+      <h4 data-i18n="follow"></h4>
+      <div class="social" id="social"></div>
+    </div>
+    <div>
+      <h4 data-i18n="sections"></h4>
+      <div class="foot-links">
+        <a href="#matches" data-i18n="nav_matches"></a>
+        <a href="#news" data-i18n="nav_news"></a>
+        <a href="#tables" data-i18n="nav_tables"></a>
+        <a href="#transfers" data-i18n="nav_transfers"></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-note"><span data-i18n="demo"></span> · <span id="year"></span> © <span data-i18n="brand"></span></div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
