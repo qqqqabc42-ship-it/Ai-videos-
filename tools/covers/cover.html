@@ -1,0 +1,33 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Lalezar;src:url(../../fonts/400Regular/Lalezar_400Regular.ttf)}
+@font-face{font-family:Cairo;font-weight:800;src:url(../../fonts/800ExtraBold/Cairo_800ExtraBold.ttf)}
+@font-face{font-family:Cairo;font-weight:600;src:url(../../fonts/600SemiBold/Cairo_600SemiBold.ttf)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#000;overflow:hidden;position:relative;font-family:Cairo}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(.78)}
+.shade{position:absolute;inset:0;background:
+ radial-gradient(120% 70% at 50% 40%,transparent 35%,#000c 100%),
+ linear-gradient(180deg,#000a 0%,transparent 22%,transparent 45%,#000e 72%,#000 100%)}
+.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay}
+.brand{position:absolute;top:290px;left:0;right:0;display:flex;justify-content:center}
+.brand span{border:2px solid #fff;color:#fff;font-weight:800;font-size:34px;padding:4px 26px;border-radius:40px;letter-spacing:0;background:#0006}
+.title{position:absolute;left:70px;right:70px;top:1060px;text-align:center;color:#fff;font-family:Lalezar;line-height:.95}
+.a{font-size:230px;display:block;white-space:nowrap;text-shadow:0 8px 40px #000}
+.vs{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:8px}
+.vs i{font-style:normal;font-family:Cairo;font-weight:800;font-size:90px;opacity:.75}
+.b{font-size:170px;white-space:nowrap;text-shadow:0 8px 40px #000}
+.sub{margin-top:36px;display:flex;align-items:center;justify-content:center;gap:22px;font-family:Cairo;font-weight:600;font-size:46px;color:#ddd}
+.sub::before,.sub::after{content:"";height:2px;width:90px;background:#fff8}
+</style></head><body>
+<img class="bg" id="bg">
+<div class="shade"></div>
+<svg class="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+<div class="brand"><span>شورت وفانلة وكورة</span></div>
+<div class="title"><span class="a" id="a"></span><div class="vs"><i>×</i><span class="b" id="b"></span></div><div class="sub" id="sub"></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+bg.src=q.get('img');a.textContent=q.get('a');b.textContent=q.get('b');sub.textContent=q.get('sub')||'';
+if(!q.get('sub'))sub.remove();
+document.fonts.ready.then(()=>{for(const el of [a,b]){let s=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>(el===b?820:940)&&s>60){s-=6;el.style.fontSize=s+'px'}}document.body.dataset.ready=1});
+</script></body></html>
